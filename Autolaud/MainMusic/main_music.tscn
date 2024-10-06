@@ -3,4 +3,7 @@
 [ext_resource type="Script" path="res://Autolaud/MainMusic/main_music.gd" id="1_buadi"]
 
 [node name="MainMusic" type="AudioStreamPlayer"]
+autoplay = true
 script = ExtResource("1_buadi")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

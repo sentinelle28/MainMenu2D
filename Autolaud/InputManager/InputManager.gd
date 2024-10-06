@@ -1,16 +1,16 @@
 extends Node
 
-var InputDict:Dictionary = {}
+var InputDict:Dictionary = {} #name:class input
 
-func _get_input(InputName:String)->bool:
+func get_input(InputName:String)->bool:
 	""" Get the Input if possible
 	Arg:
 		InputName:string -> name of the input
 	return:
 		bool -> If the player pressed and has permission then true  """
-	return InputDict[InputName]._get_input_pressed()
+	return InputDict[InputName].get_input_pressed()
 	
-func _get_axis(InputArray:Array[String])->int:
+func get_axis(InputArray:Array[String])->int:
 	"""   Get the player Movement of an axis
 	Arg:
 		InputArray:Array[String] -> len() == 2 because it is an axis
@@ -18,16 +18,11 @@ func _get_axis(InputArray:Array[String])->int:
 		int: the new direction
 	"""
 	
-	if InputDict[InputArray[0]]._get_input_pressed() and InputDict[InputArray[1]]._get_input_pressed():
-		return 0
-	elif InputDict[InputArray[0]]._get_input_pressed():
-		return -1
-	elif InputDict[InputArray[1]]._get_input_pressed():
-		return 1
-	else:
-		return 0
+	if InputDict[InputArray[0]].get_access():
+		return Input.get_axis(InputArray[0],InputArray[1])
+	return 0
 	
-func _get_vector(InputArray:Array[String])->Vector2:
+func get_vector(InputArray:Array[String])->Vector2:
 	""" Return the vector corresponding to the movement of the player
 	Arg:
 		InputArray:Array[String] -> len() == 4 because we want a vector
@@ -35,5 +30,6 @@ func _get_vector(InputArray:Array[String])->Vector2:
 		Vector2 -> the direction vector
 	
 	"""
-	return Vector2(_get_axis([InputArray[0],InputArray[1]]),_get_axis([InputArray[2],InputArray[3]]))
-	
+	if InputDict[InputArray[0]].get_access():
+		return Input.get_vector(InputArray[0],InputArray[1],InputArray[2],InputArray[3])
+	return Vector2(0,0)

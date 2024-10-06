@@ -21,10 +21,10 @@ func _ready()->void:
 
 
 func _process(delta:float)->void:
-	shift += delta * SPEED
+	shift = $Timer.time_left
 	for i:int in range(get_child_count()):
-		if not get_child(i) is Panel:
-			var new_i:int = i - 1 #caused of panel child
+		if get_child(i) is Label:
+			var new_i:int = i - 2 #caused of panel + timer child
 			get_child(i).position = Vector2(new_i*Mult + Offset,sin(new_i*Mult + Offset + shift)*2)
 
 func _update_offset()->void:
